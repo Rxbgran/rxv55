@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security Awareness Toolkit</title>
+<style>
+:root{--bg:#0B1F3A;--pn:#1E3A5F;--tx:#fff;--te:#2EE6C5;--am:#FFC857;--co:#FF7A7A;--gr:#5BE584;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1F3A;--tx:#fff}}
+:root[data-theme="dark"]{--bg:#0B1F3A;--tx:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Inter,"Segoe UI",system-ui,Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;display:flex;min-height:0}
+.wrap{flex:1;position:relative;overflow:hidden;cursor:pointer}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:linear-gradient(135deg,#0B1F3A 0%,#10305a 100%);overflow:hidden}
+.tag{position:absolute;left:70px;top:48px;color:var(--am);font-weight:700;letter-spacing:.12em;font-size:22px}
+.logo{position:absolute;right:60px;top:44px;font-size:20px;color:var(--te);font-weight:700}
+h1{position:absolute;left:70px;top:100px;width:700px;margin:0;font-size:54px;line-height:1.12}
+ul{position:absolute;left:70px;top:330px;width:700px;margin:0;padding:0;list-style:none;font-size:30px;line-height:1.35}
+li{margin-bottom:16px;padding-left:34px;position:relative}
+li:before{content:"";position:absolute;left:0;top:13px;width:16px;height:16px;border-radius:50%;background:var(--te)}
+.ic{position:absolute;right:90px;top:150px;width:380px;height:380px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:100%;height:100%}
+.sub{position:absolute;left:80px;right:80px;bottom:34px;min-height:70px;background:#000;color:#fff;border-radius:10px;padding:14px 24px;font-size:28px;line-height:1.3;text-align:center;display:flex;align-items:center;justify-content:center}
+.nosub .sub{display:none}
+.bar{height:5px;background:var(--pn)}.bar i{display:block;height:100%;background:var(--te);width:0;transition:width .3s}
+.panel{width:380px;background:#071428;border-left:1px solid var(--pn);padding:16px;overflow:auto;font-size:16px;line-height:1.5}
+.panel h2{font-size:15px;color:var(--am);margin:0 0 8px;letter-spacing:.08em}
+.panel p{margin:0 0 10px;padding:8px 10px;border-radius:8px;color:#b9c6da}
+.panel p.on{background:var(--pn);color:#fff;font-size:20px;border-left:4px solid var(--te)}
+.panel .nx{color:#8aa0bd;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#071428}
+button{font:inherit;font-size:15px;color:#fff;background:var(--pn);border:1px solid #2c5282;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{background:#2c5282}button:focus-visible{outline:3px solid var(--am)}
+.tm{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--am);font-size:15px}
+.rec .ctl,.rec .panel,.rec .bar{display:none}
+.hide .panel{display:none}
+@media (max-width:760px){.panel{display:none}}
+</style>
+</head>
+<body>
+<div class="main">
+<div class="wrap" id="wrap"><div class="stage" id="stage"></div></div>
+<aside class="panel" id="panel" aria-label="Guion de lectura"></aside>
+</div>
+<div class="bar"><i id="pg"></i></div>
+<div class="ctl" role="toolbar" aria-label="Controles">
+<button id="b-prev" aria-label="Anterior">◀ Anterior</button>
+<button id="b-next" aria-label="Siguiente">Siguiente ▶</button>
+<button id="b-s">Guion (S)</button>
+<button id="b-p">Guion en otra ventana (W)</button>
+<button id="b-c">Subtítulos (C)</button>
+<button id="b-f">Pantalla completa (F)</button>
+<button id="b-r">Modo grabación (R)</button>
+<button id="b-t">Cronómetro (T)</button>
+<button id="b-z">Reiniciar</button>
+<span class="tm" id="tm">0:00</span>
+</div>
+<script>
+var I={
+shield:'<svg viewBox="0 0 200 200" role="img" aria-label="Escudo turquesa con las letras PS"><path d="M100 14l76 28v54c0 46-32 76-76 90-44-14-76-44-76-90V42z" fill="#2EE6C5"/><text x="100" y="120" text-anchor="middle" font-size="62" font-weight="800" fill="#0B1F3A">PS</text></svg>',
+server:'<svg viewBox="0 0 200 200" role="img" aria-label="Monitor y tres servidores de streaming"><rect x="10" y="50" width="100" height="70" rx="6" fill="none" stroke="#fff" stroke-width="6"/><rect x="50" y="120" width="20" height="14" fill="#fff"/><circle cx="60" cy="85" r="14" fill="#2EE6C5"/><g fill="#1E3A5F" stroke="#2EE6C5" stroke-width="5"><rect x="125" y="40" width="70" height="30" rx="4"/><rect x="125" y="80" width="70" height="30" rx="4"/><rect x="125" y="120" width="70" height="30" rx="4"/></g><g fill="#5BE584"><circle cx="182" cy="55" r="5"/><circle cx="182" cy="95" r="5"/><circle cx="182" cy="135" r="5"/></g></svg>',
+lockO:'<svg viewBox="0 0 200 200" role="img" aria-label="Candado abierto en rojo: clave expuesta"><rect x="45" y="90" width="110" height="90" rx="10" fill="#FF7A7A"/><path d="M70 90V60a30 30 0 0 1 58-10" fill="none" stroke="#FF7A7A" stroke-width="14"/><circle cx="100" cy="128" r="11" fill="#0B1F3A"/></svg>',
+lockC:'<svg viewBox="0 0 200 200" role="img" aria-label="Candado cerrado verde y una llave"><rect x="30" y="90" width="100" height="85" rx="10" fill="#5BE584"/><path d="M52 90V65a28 28 0 0 1 56 0v25" fill="none" stroke="#5BE584" stroke-width="14"/><circle cx="80" cy="128" r="10" fill="#0B1F3A"/><circle cx="160" cy="55" r="14" fill="#FFC857"/><path d="M160 69v90m0-20h18m-18 20h18" stroke="#FFC857" stroke-width="10" fill="none"/></svg>',
+clock:'<svg viewBox="0 0 200 200" role="img" aria-label="Reloj de dos horas con alerta"><circle cx="100" cy="100" r="78" fill="none" stroke="#fff" stroke-width="10"/><path d="M100 100V50M100 100l32 16" stroke="#FFC857" stroke-width="10" stroke-linecap="round"/><path d="M162 14l30 52h-60z" fill="#FFC857"/><text x="162" y="58" text-anchor="middle" font-size="30" font-weight="800" fill="#0B1F3A">!</text></svg>',
+call:'<svg viewBox="0 0 200 200" role="img" aria-label="Videollamada de un director falso con signo de interrogación"><rect x="15" y="30" width="170" height="125" rx="12" fill="#1E3A5F" stroke="#fff" stroke-width="6"/><circle cx="100" cy="75" r="22" fill="#FFC857"/><path d="M58 135a42 34 0 0 1 84 0z" fill="#FFC857"/><circle cx="165" cy="40" r="24" fill="#FF7A7A"/><text x="165" y="51" text-anchor="middle" font-size="32" font-weight="800" fill="#0B1F3A">?</text></svg>',
+check:'<svg viewBox="0 0 200 200" role="img" aria-label="Marca de verificación turquesa"><circle cx="100" cy="100" r="78" fill="none" stroke="#2EE6C5" stroke-width="12"/><path d="M62 104l28 28 50-62" fill="none" stroke="#2EE6C5" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+I.three='<div style="display:flex;gap:6px;width:100%;height:60%;align-items:center"><div style="flex:1">'+I.lockC+'</div><div style="flex:1">'+I.clock+'</div><div style="flex:1">'+I.check+'</div></div>';
+var S=[
+{g:"PITCH EN INGLÉS · 0:00",t:"Security Awareness Toolkit",p:["Tres hábitos que protegen lo que creamos","Pixel Shield Consulting · Jeremy Balanta"],i:"shield",s:75,c:[
+["Hello, and welcome. We are Pixel Shield Consulting, a team of multimedia engineers specialized in information security awareness. My name is Jeremy Balanta.","Hola y bienvenidos. Somos Pixel Shield Consulting, un equipo de ingenieros multimedia especializado en concienciación sobre seguridad. Me llamo Jeremy Balanta."],
+["Today we want to show you that security is not only a technical matter: it is a daily habit.","Hoy queremos mostrarles que la seguridad no es solo un tema técnico: es un hábito diario."],
+["Your company streams video and music, and it protects valuable things: content, servers and the personal data of its users, including young people. In our previous work, we designed four security policies. But a policy that nobody understands does not protect anyone. That is why we created this Security Awareness Toolkit.","Su empresa transmite video y música y protege cosas valiosas: contenido, servidores y datos personales de sus usuarios, incluidos jóvenes. Antes diseñamos cuatro políticas de seguridad, pero una política que nadie entiende no protege a nadie. Por eso creamos este toolkit."],
+["In the next few minutes, you will learn three simple actions. First, keep your keys and passwords private. Second, report anything strange within two hours. Third, verify before you trust, especially with AI-generated voices and videos.","En los próximos minutos aprenderán tres acciones simples: mantener privadas sus claves, reportar lo extraño en dos horas y verificar antes de confiar, sobre todo con voces y videos hechos con IA."],
+["The benefits are clear: fewer successful attacks, faster response to incidents, better protection of your users’ privacy, and compliance with Colombian law and international standards. Security is a team sport, and you are the most important player. Let’s get started.","Los beneficios son claros: menos ataques exitosos, respuesta más rápida, mejor privacidad de los usuarios y cumplimiento de la ley colombiana y de estándares internacionales. La seguridad es un deporte de equipo y ustedes son los jugadores clave."]]},
+{g:"INTRODUCCIÓN · 1:15",t:"Detrás de cada video hay claves, servidores y datos",p:["Contenido","Infraestructura","Datos de las personas usuarias"],i:"server",s:20,c:["Tu trabajo crea contenido que miles de personas disfrutan. Y detrás de cada video, cada canción y cada cuenta hay claves, servidores y datos que alguien quiere conseguir.","Hoy veremos tres hábitos sencillos que protegen todo eso."]},
+{g:"MENSAJE 1 · POLÍTICAS 2.1 Y 2.4 · 1:35",t:"Tus claves son personales",p:["Una clave pegada en un chat la puede ver cualquiera","Con ella pueden transmitir en tu canal"],i:"lockO",s:30,c:["Primer mensaje: tus claves son personales. Imagina que pegas la clave de transmisión en el chat del equipo para salir del paso.","Cualquiera que la vea podría transmitir en tu canal y mostrar contenido que no es nuestro."]},
+{g:"MENSAJE 1 · ACCIÓN · 2:05",t:"Llaves y gestor, nunca chats",p:["Usa llaves, no contraseñas compartidas","Guárdalas en un gestor de claves","¿Se expuso? Avisa para cambiarla"],i:"lockC",s:30,c:["Por eso, nuestra política de acceso pide usar llaves, no contraseñas compartidas, y guardar las claves en un gestor, nunca en chats, correos o repositorios públicos.","Si crees que una clave se expuso, avísalo de inmediato para cambiarla. Tu clave es como la llave de tu casa: no se presta ni se deja a la vista."]},
+{g:"MENSAJE 2 · POLÍTICA 2.2 · 2:35",t:"Si algo se ve raro, reporta en menos de 2 horas",p:["Una transmisión que no iniciaste","Un correo o archivo extraño","Reportar no tiene sanción"],i:"clock",s:60,c:["Segundo mensaje: si algo se ve raro, repórtalo en menos de dos horas. Una transmisión que tú no iniciaste, un correo extraño, un archivo que no reconoces, un servidor lento sin explicación.","Puede parecer poca cosa, pero cada hora cuenta: con un aviso temprano podemos contener el problema antes de que afecte a los usuarios y a sus datos.","Reportar no es acusar a nadie ni tiene sanción. Escribe al responsable de seguridad por el canal oficial y cuenta qué viste, cuándo y dónde. Con eso basta."]},
+{g:"MENSAJE 3 · POLÍTICAS 2.1 Y 2.2 · 3:35",t:"Verifica antes de confiar",p:["Voz y video falsos pueden parecer reales","Petición urgente de una clave: detente"],i:"call",s:30,c:["Tercer mensaje: verifica antes de confiar. Hoy una voz o un video pueden ser falsos y parecer reales.","Si recibes una llamada de un directivo que pide con urgencia una clave o un acceso, detente y confirma por otro canal, por ejemplo, llamando a su número oficial."]},
+{g:"MENSAJE 3 · ACCIÓN · 4:05",t:"Confirma por otro canal",p:["Llama al número oficial","No pegues datos internos en IA externas","Si no es información pública, no va allí"],i:"check",s:30,c:["Y con las herramientas de inteligencia artificial, no pegues información interna, como claves, datos de usuarios o proyectos sin publicar. Si no es información pública, no va allí.","Desconfiar un minuto puede ahorrar semanas de problemas."]},
+{g:"CIERRE · 4:35",t:"Protege · Reporta · Verifica",p:["Claves personales","Reporte en menos de 2 horas","Verificación por segundo canal"],i:"three",s:35,c:["Recuerda los tres hábitos: protege tus claves, reporta en menos de dos horas y verifica antes de confiar.","Son pequeñas acciones que aplican nuestras políticas de seguridad y protegen el contenido, los equipos y a las personas que nos ven, incluidos los menores. La seguridad no es solo de sistemas: es de todos. Empieza hoy."]}];
+var st=document.getElementById('stage'),wr=document.getElementById('wrap'),pn=document.getElementById('panel'),i=0,k=0,pop=null,run=false,el=0,tid=null;
+function sp(c){return typeof c=='string'?c:c[0]}function sb(c){return typeof c=='string'?c:c[1]}
+function fmt(x){return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2)}
+function cum(n){var a=0;for(var j=0;j<n;j++)a+=S[j].s;return a}
+function guion(){var s=S[i],h='<h2>ESCENA '+(i+1)+'/'+S.length+' · objetivo '+fmt(cum(i))+'–'+fmt(cum(i)+s.s)+'</h2>';
+s.c.forEach(function(c,n){h+='<p class="'+(n==k?'on':'')+'">'+sp(c)+'</p>'});
+var nx=S[i+1];h+='<p class="nx">'+(nx?'Sigue: '+nx.t:'Fin del video. Detén la grabación.')+'</p>';return h}
+function render(){var s=S[i];
+st.innerHTML='<div class="tag">'+s.g+'</div><div class="logo">Pixel Shield Consulting</div><h1>'+s.t+'</h1><ul>'+s.p.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul><div class="ic">'+I[s.i]+'</div><div class="sub" aria-live="polite">'+sb(s.c[k])+'</div>';
+var h=guion();pn.innerHTML=h;try{if(pop&&!pop.closed)pop.document.getElementById('g').innerHTML=h}catch(e){}
+var tot=0,pos=0;S.forEach(function(x,n){tot+=x.c.length;if(n<i)pos+=x.c.length});document.getElementById('pg').style.width=((pos+k+1)/tot*100)+'%'}
+function nx(){if(k<S[i].c.length-1)k++;else if(i<S.length-1){i++;k=0}render()}
+function pv(){if(k>0)k--;else if(i>0){i--;k=S[i].c.length-1}render()}
+function fit(){var r=wr.getBoundingClientRect(),s=Math.min(r.width/1280,r.height/720);st.style.transform='translate(-50%,-50%) scale('+s+')'}
+function tg(c){document.body.classList.toggle(c)}
+function tick(){el++;document.getElementById('tm').textContent=fmt(el)+' / 5:10'}
+function timer(){run=!run;if(run)tid=setInterval(tick,1000);else clearInterval(tid)}
+function popw(){pop=window.open('','guion','width=480,height=720');if(!pop)return;pop.document.write('<title>Guion de lectura</title><body style="margin:0;background:#071428;color:#b9c6da;font:18px/1.5 system-ui,Arial;padding:16px"><style>p{padding:8px 10px;border-radius:8px}.on{background:#1E3A5F;color:#fff;font-size:24px;border-left:4px solid #2EE6C5}h2{color:#FFC857;font-size:15px}</style><div id="g"></div>');render()}
+function fs(){var d=document.documentElement;document.fullscreenElement?document.exitFullscreen():d.requestFullscreen&&d.requestFullscreen()}
+function bt(id,f){document.getElementById(id).onclick=function(e){f();e.stopPropagation()}}
+bt('b-prev',pv);bt('b-next',nx);bt('b-s',function(){tg('hide');fit()});bt('b-p',popw);bt('b-c',function(){tg('nosub')});bt('b-f',fs);bt('b-r',function(){tg('rec');fit()});bt('b-t',timer);bt('b-z',function(){el=0;tick();el=0;document.getElementById('tm').textContent='0:00'});
+wr.onclick=nx;
+document.onkeydown=function(e){var q=e.key.toLowerCase();
+if(q=='arrowright'||q==' '||q=='pagedown'){e.preventDefault();nx()}else if(q=='arrowleft'||q=='pageup'){pv()}
+else if(q=='s'){tg('hide');fit()}else if(q=='w')popw();else if(q=='c')tg('nosub');else if(q=='f')fs();else if(q=='r'){tg('rec');fit()}else if(q=='t')timer();
+else if(q=='escape')document.body.classList.remove('rec')};
+window.onresize=fit;new ResizeObserver(fit).observe(wr);render();fit();
+</script>
+</body>
+</html>
